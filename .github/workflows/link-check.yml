@@ -26,18 +26,24 @@ permissions:
 jobs:
   check-links:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - name: Prepare report directory
         run: mkdir -p lychee
       - name: Check links
         uses: lycheeverse/lychee-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: >-
             --verbose
             --no-progress
+            --max-retries 3
+            --retry-wait-time 5
             --accept 200,206,429
             --exclude "github\.com/ridloabelian/.*/stargazers"
+            --exclude "img\.shields\.io/github/stars/"
             README.md CONTRIBUTING.md CATALOG_AUDIT.md
           fail: true
       - name: Upsert broken-link issue on failure
