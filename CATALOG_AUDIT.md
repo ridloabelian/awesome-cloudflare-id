@@ -27,6 +27,7 @@
 | [jkpe/workers-whatsapp-transcription](https://github.com/jkpe/workers-whatsapp-transcription) | `Experimental` | 7 | 2026-02-22 | README upstream tersedia |
 | [leolicona/whatsapp-auth-service](https://github.com/leolicona/whatsapp-auth-service) | `Experimental` | 1 | 2025-06-10 | README upstream tersedia |
 | [leolicona/chat-ya-wam](https://github.com/leolicona/chat-ya-wam) | `Experimental` | 2 | 2025-08-13 | README upstream tersedia |
+| [ridloabelian/waflare](https://github.com/ridloabelian/waflare) | `Community` | 19 | 2026-12-06 | README upstream tersedia |
 | [discord/cloudflare-sample-app](https://github.com/discord/cloudflare-sample-app) | `Official` | 457 | 2026-03-23 | README upstream tersedia |
 | [luisfun/discord-hono](https://github.com/luisfun/discord-hono) | `Community` | 153 | 2026-12-01 | README upstream tersedia |
 | [Tyler-OBrien/cloudflare-worker-emails-to-discord](https://github.com/Tyler-OBrien/cloudflare-worker-emails-to-discord) | `Community` | 41 | 2025-07-13 | README upstream tersedia |
@@ -40,6 +41,8 @@
 | [yestool/analytics_with_cloudflare](https://github.com/yestool/analytics_with_cloudflare) | `Community` | 148 | 2024-10-23 | README upstream tersedia |
 | [YuriCrystal/relay](https://github.com/YuriCrystal/relay) | `Community` | 72 | 2026-06-24 | README upstream tersedia |
 | [SukkaW/cloudflare-workers-async-google-analytics](https://github.com/SukkaW/cloudflare-workers-async-google-analytics) | `Community` | 220 | 2022-01-26 | README upstream tersedia |
+| [ridloabelian/edge-funnel](https://github.com/ridloabelian/edge-funnel) | `Community` | 0 | 2026-12-06 | README upstream tersedia |
+| [ridloabelian/ads-autonomous-cli](https://github.com/ridloabelian/ads-autonomous-cli) | `Community` | 0 | 2026-09-18 | README upstream tersedia |
 | [deepthix/inapp-escape](https://github.com/deepthix/inapp-escape) | `Experimental` | 5 | 2026-05-08 | README upstream tersedia |
 | [Shudesu/ig-harness-oss](https://github.com/Shudesu/ig-harness-oss) | `Community` | 66 | 2026-12-07 | README upstream tersedia |
 | [lia-07/ig_gallery_worker](https://github.com/lia-07/ig_gallery_worker) | `Archived` | 7 | 2025-08-02 | README upstream tersedia |
@@ -70,6 +73,8 @@
 | [Celebez/tutorial-cloudflare-agents-bot](https://github.com/Celebez/tutorial-cloudflare-agents-bot) | `Community` | 66 | 2026-08-15 | README upstream tersedia |
 | [devarshishimpi/codra](https://github.com/devarshishimpi/codra) | `Community` | 128 | 2026-12-07 | README upstream tersedia |
 | [WuMingDao/zenith-image-generator](https://github.com/WuMingDao/zenith-image-generator) | `Community` | 224 | 2026-12-04 | README upstream tersedia |
+| [ridloabelian/bansosrouter](https://github.com/ridloabelian/bansosrouter) | `Community` | 0 | 2026-12-06 | README upstream tersedia |
+| [ridloabelian/edge-anything](https://github.com/ridloabelian/edge-anything) | `Community` | 0 | 2026-11-20 | README upstream tersedia |
 | [miantiao-me/Sink](https://github.com/miantiao-me/Sink) | `Community` | 7321 | 2026-12-07 | README upstream tersedia |
 | [SharzyL/pastebin-worker](https://github.com/SharzyL/pastebin-worker) | `Community` | 1069 | 2026-12-03 | README upstream tersedia |
 | [oiov/wr.do](https://github.com/oiov/wr.do) | `Community` | 2300 | 2026-12-04 | README upstream tersedia |
@@ -84,6 +89,7 @@
 | [oznu/docker-cloudflare-ddns](https://github.com/oznu/docker-cloudflare-ddns) | `Archived` | 1145 | 2022-08-10 | README upstream tersedia |
 | [dommmel/cloudflare-workers-basic-auth](https://github.com/dommmel/cloudflare-workers-basic-auth) | `Community` | 114 | 2020-04-24 | README upstream tersedia |
 | [portable-cto/airtable-proxy-worker](https://github.com/portable-cto/airtable-proxy-worker) | `Community` | 135 | 2023-01-04 | README upstream tersedia |
+| [ridloabelian/edge-pulse](https://github.com/ridloabelian/edge-pulse) | `Community` | 0 | 2026-12-06 | README upstream tersedia |
 | [willin/js.cool](https://github.com/willin/js.cool) | `Community` | 453 | 2024-07-25 | README upstream tersedia |
 | [willin/domain](https://github.com/willin/domain) | `Community` | 90 | 2025-04-19 | README upstream tersedia |
 | [zhuima/awesome-cloudflare](https://github.com/zhuima/awesome-cloudflare) | `Community` | 15669 | 2026-11-18 | README upstream tersedia |

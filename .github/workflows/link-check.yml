@@ -4,6 +4,14 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 3 * * 1"
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - CONTRIBUTING.md
+      - CATALOG_AUDIT.md
+      - .github/workflows/link-check.yml
   pull_request:
     paths:
       - README.md
@@ -33,10 +41,9 @@ jobs:
             README.md CONTRIBUTING.md CATALOG_AUDIT.md
           fail: true
       - name: Upsert broken-link issue on failure
-        if: failure() && github.event_name != 'pull_request'
+        if: failure() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
@@ -51,23 +58,21 @@ jobs:
             fi
           } > /tmp/lychee-issue.md
 
-          EXISTING="$(gh issue list --state open --label broken-link --limit 100 --json number,title --jq ".[] | select(.title == \"${ISSUE_TITLE}\") | .number" | head -n 1 || true)"
+          EXISTING="$(gh issue list --repo "${{ github.repository }}" --label broken-link --state open --json number --jq '.[0].number' || true)"
           if [ -n "$EXISTING" ]; then
-            gh issue edit "$EXISTING" --body-file /tmp/lychee-issue.md
-            gh issue comment "$EXISTING" --body "Audit tautan mingguan kembali menemukan tautan bermasalah pada [run terbaru](${RUN_URL}). Isi issue di atas telah diperbarui."
+            gh issue edit "$EXISTING" --repo "${{ github.repository }}" --body-file /tmp/lychee-issue.md
+            gh issue comment "$EXISTING" --repo "${{ github.repository }}" --body "Audit tautan mingguan kembali menemukan tautan bermasalah pada [run terbaru](${RUN_URL}). Isi issue di atas telah diperbarui."
           else
-            gh issue create --title "$ISSUE_TITLE" --body-file /tmp/lychee-issue.md --label maintenance --label broken-link
+            gh issue create --repo "${{ github.repository }}" --title "$ISSUE_TITLE" --body-file /tmp/lychee-issue.md --label maintenance --label broken-link
           fi
       - name: Close broken-link issue when audit passes
-        if: success() && github.event_name != 'pull_request'
+        if: success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          ISSUE_TITLE="chore: weekly link audit found broken links"
-          OPEN_ISSUES="$(gh issue list --state open --label broken-link --limit 100 --json number,title --jq ".[] | select(.title == \"${ISSUE_TITLE}\") | .number" || true)"
+          OPEN_ISSUES="$(gh issue list --repo "${{ github.repository }}" --label broken-link --state open --json number --jq '.[].number' || true)"
           for ISSUE_NUM in $OPEN_ISSUES; do
-            gh issue close "$ISSUE_NUM" --comment "Semua tautan terverifikasi valid pada [GitHub Actions run](${RUN_URL}). Issue ditutup otomatis."
+            gh issue close "$ISSUE_NUM" --repo "${{ github.repository }}" --comment "Semua tautan terverifikasi valid pada [GitHub Actions run](${RUN_URL}). Issue ditutup otomatis."
           done
