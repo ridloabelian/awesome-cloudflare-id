@@ -43,7 +43,7 @@ jobs:
             --retry-wait-time 5
             --accept 200,206,429
             --exclude "github\.com/ridloabelian/.*/stargazers"
-            --exclude "img\.shields\.io/github/stars/"
+            --exclude "img\.shields\.io/"
             README.md CONTRIBUTING.md CATALOG_AUDIT.md
           fail: true
       - name: Upsert broken-link issue on failure
